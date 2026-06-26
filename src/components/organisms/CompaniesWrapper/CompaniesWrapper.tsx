@@ -81,6 +81,15 @@ const CompaniesWrapper = () => {
               filter={status}
               setFilter={setStatus}
               filterOptions={statusOptions}
+              exportFilename={`companies page ${currentPage}`}
+              exportMapper={(row: any) => ({
+                Posted: row.createdAt
+                  ? new Date(row.createdAt).toLocaleDateString()
+                  : "",
+                "Company ID": row.id,
+                "Company Name": row.companyName,
+                Status: row.status,
+              })}
             />
           )}
         </div>

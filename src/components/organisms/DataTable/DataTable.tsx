@@ -51,6 +51,7 @@ interface DataTableProps<TData = any> {
   setFilter?: (filter: string) => void;
   filterOptions?: SortOptionsType[];
   exportFilename?: string;
+  exportMapper?: (row: TData, index: number) => Record<string, any>;
 }
 
 const DataTable = ({
@@ -73,6 +74,7 @@ const DataTable = ({
   setFilter,
   filterOptions,
   exportFilename = "table_data",
+  exportMapper,
 }: DataTableProps) => {
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
@@ -114,28 +116,13 @@ const DataTable = ({
     handleSubmitSearch !== undefined;
 
   const handleExport = () => {
-    // Get visible rows from the table
     const visibleRows = table
       .getFilteredRowModel()
       .rows.map((row) => row.original);
 
-    // If you want to export only visible columns, you can transform the data
-    const exportData = visibleRows.map((row: any) => ({
-      "S/N": visibleRows.indexOf(row) + 1,
-      Joined: row.createdAt ? new Date(row.createdAt).toLocaleDateString() : "",
-      "Agent ID": row.id,
-      "First Name": row.firstName,
-      "Last Name": row.lastName,
-      "Phone Number": row.phoneNumber,
-      Email: row.email,
-      "Total Companies": row.totalOnboarded,
-      "Total Accepted Companies": row.totalAccepted,
-      "Total Agents": row.totalAgents,
-      Country: row.country,
-      "Bank Name": row.bankName,
-      "Account Number": row.accountNumber,
-      "Account Name": row.accountName,
-    }));
+    const exportData = exportMapper
+      ? visibleRows.map((row, index) => exportMapper(row, index))
+      : visibleRows;
 
     exportToExcel(exportData, exportFilename);
   };

@@ -88,6 +88,20 @@ const AdminUserContent = () => {
                     ? `_To${formatDateForCallback(currentRange.endDate)}`
                     : ""
                 }`}
+                exportMapper={(row: any) => ({
+                  "Agent ID": row.id,
+                  "First Name": row.firstName,
+                  "Last Name": row.lastName,
+                  "Phone Number": row.phoneNumber,
+                  Email: row.email,
+                  "Total Companies": row.totalOnboarded,
+                  "Total Accepted Companies": row.totalAccepted,
+                  "Total Agents": row.totalAgents,
+                  Country: row.country,
+                  "Bank Name": row.bankName,
+                  "Account Number": row.accountNumber,
+                  "Account Name": row.accountName,
+                })}
               />
             </>
           )}

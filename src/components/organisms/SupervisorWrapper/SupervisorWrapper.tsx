@@ -10,6 +10,7 @@ import TableSkeleton from "@/components/molecules/skeletonLoaders/TableSkeleton"
 import { Column } from "./Column";
 import { useGetAllSupervisors } from "@/services/users/hooks/useGetAllSupervisors";
 import DateRangePicker from "@/components/molecules/DateRangePicker/DateRangePicker";
+import { formatDateForCallback } from "@/lib/helpers/dateFormats";
 
 const SupervisorWrapper = () => {
   const {
@@ -29,6 +30,7 @@ const SupervisorWrapper = () => {
     getSupervisors,
     setLimit,
     handleDateRangeChange,
+    currentRange,
   } = useGetAllSupervisors();
 
   const handleSubmitSearch = (e: FormEvent) => {
@@ -66,6 +68,29 @@ const SupervisorWrapper = () => {
               handleChange={handleSearch}
               search={searchTerm}
               handleSubmitSearch={handleSubmitSearch}
+              exportFilename={`Supervisor_List${
+                currentRange.startDate
+                  ? `_From${formatDateForCallback(currentRange.startDate)}`
+                  : ""
+              }${
+                currentRange.startDate && currentRange.endDate
+                  ? `_To${formatDateForCallback(currentRange.endDate)}`
+                  : ""
+              }`}
+              exportMapper={(row: any) => ({
+                "Agent ID": row.id,
+                "First Name": row.firstName,
+                "Last Name": row.lastName,
+                "Phone Number": row.phoneNumber,
+                Email: row.email,
+                "Total Companies": row.totalOnboarded,
+                "Total Accepted Companies": row.totalAccepted,
+                "Total Agents": row.totalAgents,
+                Country: row.country,
+                "Bank Name": row.bankName,
+                "Account Number": row.accountNumber,
+                "Account Name": row.accountName,
+              })}
             />
           )}
         </div>

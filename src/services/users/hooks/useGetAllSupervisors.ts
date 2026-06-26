@@ -95,5 +95,6 @@ export const useGetAllSupervisors = () => {
     totalItems,
     setLimit,
     handleDateRangeChange,
+    currentRange,
   };
 };
