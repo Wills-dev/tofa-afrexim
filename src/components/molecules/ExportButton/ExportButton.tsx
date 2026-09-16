@@ -6,7 +6,7 @@ interface ExportButtonProps {
 
 const ExportButton = ({ onClick }: ExportButtonProps) => {
   return (
-    <div className="max-sm:hidden flex items-center gap-6">
+    <div className="flex items-center gap-6">
       <span>|</span>
       <button
         onClick={onClick}
