@@ -37,8 +37,8 @@ const PaginationComponent = ({
   const noNextPage = isLastPage();
 
   return (
-    <div className="flex items-center justify-between p-4">
-      <div className="flex items-center space-x-2 max-sm:hidden">
+    <div className="flex items-center justify-between max-sm:flex-col max-sm:items-start p-4 gap-2">
+      <div className="flex items-center space-x-2 ">
         <p className="text-sm font-medium">Show</p>
         <Select
           value={`${limit}`}
@@ -57,7 +57,7 @@ const PaginationComponent = ({
             ))}
           </SelectContent>
         </Select>
-        <p className="text-sm font-medium">entries</p>
+        <p className="text-sm font-medium max-sm:hidden">entries</p>
       </div>
       <div className="flex items-center gap-2">
         <div className="flex w-[100px] items-center justify-center text-sm font-medium">
@@ -66,7 +66,7 @@ const PaginationComponent = ({
         <div className="flex items-center space-x-2">
           <Button
             variant="outline"
-            className="hidden h-8 w-8 p-0 lg:flex"
+            className="h-8 w-8 p-0 flex"
             onClick={goToFirstPage}
             disabled={noPrevPage}
           >
@@ -132,7 +132,7 @@ const PaginationComponent = ({
           </Button>
           <Button
             variant="outline"
-            className="hidden h-8 w-8 p-0 lg:flex"
+            className=" h-8 w-8 p-0 flex"
             onClick={goToLastPage}
             disabled={noNextPage}
           >

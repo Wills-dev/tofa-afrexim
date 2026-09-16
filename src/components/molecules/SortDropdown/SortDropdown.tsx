@@ -37,10 +37,10 @@ const SortDropdown = ({
 
   return (
     <div
-      className={`relative space-x-6 flex items-center max-md:hidden text-left ${className}`}
+      className={`relative space-x-6 flex items-center text-left ${className}`}
       ref={dropdownRef}
     >
-      <span>|</span>
+      <span className="max-sm:hidden">|</span>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="outline-none dark:text-gray-300 dark:hover:text-gray-100 text-gray-600 text-sm hover:text-gray-800 transition-all duration-300 flex items-center gap-1"
@@ -49,7 +49,7 @@ const SortDropdown = ({
         <span>Filter</span>
       </button>
       {isOpen && (
-        <div className="absolute right-0 top-full z-10 mt-2 max-w-72 w-full origin-top-right bg-white border border-gray-200 rounded-md shadow-lg focus:outline-none">
+        <div className="absolute right-0 top-full z-10 mt-2  bg-white w-fit! origin-top-right  border border-gray-200 rounded-md shadow-lg focus:outline-none">
           <div className="py-1">
             <div className="space-y-1">
               {options.map((sort: SortOptionsType) => (

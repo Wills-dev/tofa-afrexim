@@ -129,7 +129,7 @@ const DataTable = ({
 
   return (
     <div className="space-y-2 pt-2 max-w-full w-full">
-      <div className="flex items-center justify-between gap-6">
+      <div className="flex items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
         {showSearchInput && (
           <SearchForm
             value={search}
