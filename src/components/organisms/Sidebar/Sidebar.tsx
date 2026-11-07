@@ -6,13 +6,14 @@ import Button from "@/components/atoms/Button/Button";
 import Logo from "@/components/atoms/Logo/Logo";
 
 import { SidebarProps } from "@/lib/types";
-import { useActivePath } from "@/lib/hooks/useActivePath";
+import { useSidebarNavigation } from "@/lib/hooks/useSidebarNavigation";
 
 const Sidebar = ({
   isMobileOpen,
   setIsMobileOpen,
   menuItems,
 }: SidebarProps) => {
+  const { visibleItems, pathname } = useSidebarNavigation(menuItems);
   return (
     <>
       {/* Mobile overlay */}
@@ -55,8 +56,8 @@ const Sidebar = ({
         {/* Navigation */}
         <nav className="p-4 flex-1">
           <div className="space-y-1">
-            {menuItems.map((item) => {
-              const isActive = item?.link ? useActivePath(item?.link) : false;
+            {visibleItems.map((item) => {
+              const isActive = pathname === item.link || pathname.startsWith(`${item.link}/`);
               return (
                 <Link
                   key={item.id}

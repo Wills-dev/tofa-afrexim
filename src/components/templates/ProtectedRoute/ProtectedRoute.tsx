@@ -57,8 +57,7 @@ const ProtectedRoute = ({
     currentUser &&
     !hasRequiredRole(currentUser.role, requiredRoles)
   ) {
-    router.push("/unauthorized");
-    return;
+    return null;
   }
 
   return <>{children}</>;

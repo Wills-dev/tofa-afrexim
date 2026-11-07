@@ -46,7 +46,7 @@ export function middleware(request: NextRequest) {
         return response;
       }
 
-      if (!hasRoleAccess(pathname, decoded.role)) {
+      if (!hasRoleAccess(pathname, decoded.role, decoded.id)) {
         return NextResponse.redirect(new URL("/unauthorized", request.url));
       }
 
@@ -68,5 +68,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!api|_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!api|_next/static|_next/image|favicon.ico|images/|logo[^/]*\\.png).*)"],
 };

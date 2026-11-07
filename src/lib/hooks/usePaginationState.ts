@@ -5,17 +5,19 @@ export const usePaginationState = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const initialPage = Number(searchParams.get("page")) || 1;
-  const initialLimit = Number(searchParams.get("limit")) || 10;
+  const initialPage = Math.max(1, Math.floor(Number(searchParams.get("page")) || 1));
+  const initialLimit = [10, 20, 30, 40, 50].includes(Number(searchParams.get("limit"))) ? Number(searchParams.get("limit")) : 10;
   const initialStatus = searchParams.get("status") || "";
 
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [totalPages, setTotalPages] = useState(1);
-  const [limit, setLimit] = useState(initialLimit);
+  const [limit, updateLimit] = useState(initialLimit);
+  const setLimit = (value: number) => { updateLimit(value); setCurrentPage(1); };
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const [totalItems, setTotalItems] = useState(0);
-  const [status, setStatus] = useState<string>(initialStatus);
+  const [status, updateStatus] = useState<string>(initialStatus);
+  const setStatus = (value: string) => { updateStatus(value); setCurrentPage(1); };
 
   const handleSearch = (term: string) => {
     setSearchTerm(term);

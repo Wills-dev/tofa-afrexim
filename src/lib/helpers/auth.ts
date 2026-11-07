@@ -50,8 +50,17 @@ export function isPublicRoute(pathname: string): boolean {
   });
 }
 
+export const MANAGE_ADMIN_ID = "AF000001";
+export const MANAGE_ADMIN_PATH = "/dashboard/admin/manage-admin";
+
+export function canManageAdmins(user?: { id: string; role: string } | null) {
+  return user?.id === MANAGE_ADMIN_ID && ["admin", "superadmin"].includes(user.role);
+}
+
 export function requiresAuth(pathname: string): boolean {
   return (
+    pathname.startsWith("/dashboard") ||
+    AUTH_CONFIG.supervisor.some((route) => pathname.startsWith(route)) ||
     AUTH_CONFIG.protected.some((route) => pathname.startsWith(route)) ||
     AUTH_CONFIG.admin.some((route) => pathname.startsWith(route)) ||
     AUTH_CONFIG.superadmin.some((route) => pathname.startsWith(route)) ||
@@ -59,7 +68,10 @@ export function requiresAuth(pathname: string): boolean {
   );
 }
 
-export function hasRoleAccess(pathname: string, userRole: string): boolean {
+export function hasRoleAccess(pathname: string, userRole: string, userId?: string): boolean {
+  if (pathname === MANAGE_ADMIN_PATH || pathname.startsWith(`${MANAGE_ADMIN_PATH}/`)) {
+    return canManageAdmins({ id: userId || "", role: userRole });
+  }
   // Check user-only routes
   const isUserRoute = AUTH_CONFIG.user.some((route) =>
     pathname.startsWith(route)

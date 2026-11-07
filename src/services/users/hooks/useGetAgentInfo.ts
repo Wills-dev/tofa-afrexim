@@ -37,7 +37,6 @@ export const useGetAgentInfo = (agentId: string) => {
       const { data: agentDetails, pagination } = data;
       setAgentInfo(agentDetails);
       setTotalPages(pagination?.totalPages || 1);
-      setLimit(pagination?.itemsPerPage || 10);
       setCurrentPage(pagination?.currentPage || 1);
       setTotalItems(pagination?.totalItems || 0);
     } catch (error) {

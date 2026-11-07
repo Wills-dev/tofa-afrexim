@@ -12,7 +12,7 @@ export interface AuthContextInterface {
 }
 
 export interface UserRole {
-  role: "user" | "admin";
+  role: "user" | "admin" | "superadmin" | "supervisor";
   id: string;
   name: string;
   email: string;

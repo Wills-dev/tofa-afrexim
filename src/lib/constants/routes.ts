@@ -15,6 +15,7 @@ export const ROUTES = {
   dashboard_admin_supervisors: "/dashboard/admin/supervisors",
   dashboard_admin_supervisors_info: (id: string) =>
     `/dashboard/admin/supervisors/${id}`,
+  dashboard_admin_manage: "/dashboard/admin/manage-admin",
   dashboard_admin_register: "/dashboard/admin/register",
   dashboard_companies: "/dashboard/companies",
   dashboard_company_info: (id: string) => `/dashboard/companies/${id}`,

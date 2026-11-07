@@ -53,6 +53,7 @@ export const adminMenuItems = [
     icon: Users,
     link: ROUTES?.dashboard_admin_users,
   },
+  { id: "manage-admin", label: "Manage Admin", icon: UserLock, link: ROUTES.dashboard_admin_manage },
   {
     id: "supervisors",
     label: "Manage Supervisors",

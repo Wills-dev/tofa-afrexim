@@ -36,7 +36,6 @@ export const useGetProfile = () => {
       const { data: profileDetails, pagination } = data;
       setProfile(profileDetails);
       setTotalPages(pagination?.totalPages || 1);
-      setLimit(pagination?.itemsPerPage || 10);
       setCurrentPage(pagination?.currentPage || 1);
       setTotalItems(pagination?.totalItems || 0);
     } catch (error) {

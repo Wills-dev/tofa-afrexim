@@ -15,6 +15,7 @@ const Logo = ({ size = "md" }: LogoProps) => {
       <Image
         src="/images/logo.png"
         alt="Logo"
+        unoptimized
         priority
         width={sizes[size].size}
         height={sizes[size].size}
