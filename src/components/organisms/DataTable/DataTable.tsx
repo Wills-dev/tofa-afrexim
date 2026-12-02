@@ -32,6 +32,7 @@ import { exportToExcel } from "@/lib/helpers/exportToExcel";
 import ExportButton from "@/components/molecules/ExportButton/ExportButton";
 
 interface DataTableProps<TData = any> {
+  loading?: boolean;
   columns: any;
   data: TData[];
   totalPages: number;
@@ -56,6 +57,7 @@ interface DataTableProps<TData = any> {
 
 const DataTable = ({
   columns,
+  loading = false,
   data,
   totalPages,
   currentPage,
@@ -150,7 +152,7 @@ const DataTable = ({
         </div>
       </div>
       <div className="bg-white rounded-lg shadow dark:bg-secondary-dark-bg w-full  overflow-x-auto">
-        <Table>
+        <Table aria-busy={loading}>
           <TableHeader>
             {table?.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
@@ -173,7 +175,13 @@ const DataTable = ({
             ))}
           </TableHeader>
           <TableBody>
-            {table?.getRowModel().rows?.length ? (
+            {loading ? (
+              <TableRow>
+                <TableCell colSpan={table.getVisibleLeafColumns().length} className="h-24 text-center" role="status">
+                  Loading results...
+                </TableCell>
+              </TableRow>
+            ) : table?.getRowModel().rows?.length ? (
               table?.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row?.id}

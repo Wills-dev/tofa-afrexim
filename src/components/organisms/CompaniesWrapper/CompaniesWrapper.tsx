@@ -9,7 +9,6 @@ import DataTable from "../DataTable/DataTable";
 import Container from "@/components/atoms/Container/Container";
 import AdminDashboardCardWrapper from "@/components/molecules/AdminDashboardCardWrapper/AdminDashboardCardWrapper";
 import DashboardHeader from "@/components/molecules/DashboardHeader/DashboardHeader";
-import TableSkeleton from "@/components/molecules/skeletonLoaders/TableSkeleton";
 import { statusOptions } from "@/lib/constants";
 import { useAdminStat } from "@/lib/hooks/useAdminStat";
 
@@ -29,6 +28,7 @@ const CompaniesWrapper = () => {
     isLastPage,
     searchTerm,
     handleSearch,
+    submitSearch,
     getCompaines,
     status,
     setStatus,
@@ -37,7 +37,7 @@ const CompaniesWrapper = () => {
 
   const handleSubmitSearch = (e: FormEvent) => {
     e.preventDefault();
-    getCompaines();
+    submitSearch();
   };
 
   return (
@@ -59,39 +59,36 @@ const CompaniesWrapper = () => {
         />
 
         <div className="w-full max-w-full pt-8">
-          {loading ? (
-            <TableSkeleton />
-          ) : (
-            <DataTable
-              columns={Column(getCompaines)}
-              data={allCompanies}
-              totalPages={totalPages}
-              currentPage={currentPage}
-              prevPage={prevPage}
-              nextPage={nextPage}
-              goToLastPage={goToLastPage}
-              goToFirstPage={goToFirstPage}
-              isFirstPage={isFirstPage}
-              isLastPage={isLastPage}
-              limit={limit}
-              setLimit={setLimit}
-              handleChange={handleSearch}
-              search={searchTerm}
-              handleSubmitSearch={handleSubmitSearch}
-              filter={status}
-              setFilter={setStatus}
-              filterOptions={statusOptions}
-              exportFilename={`companies page ${currentPage}`}
-              exportMapper={(row: any) => ({
-                Posted: row.createdAt
-                  ? new Date(row.createdAt).toLocaleDateString()
-                  : "",
-                "Company ID": row.id,
-                "Company Name": row.companyName,
-                Status: row.status,
-              })}
-            />
-          )}
+          <DataTable
+            loading={loading}
+            columns={Column(getCompaines)}
+            data={allCompanies}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            prevPage={prevPage}
+            nextPage={nextPage}
+            goToLastPage={goToLastPage}
+            goToFirstPage={goToFirstPage}
+            isFirstPage={isFirstPage}
+            isLastPage={isLastPage}
+            limit={limit}
+            setLimit={setLimit}
+            handleChange={handleSearch}
+            search={searchTerm}
+            handleSubmitSearch={handleSubmitSearch}
+            filter={status}
+            setFilter={setStatus}
+            filterOptions={statusOptions}
+            exportFilename={`companies page ${currentPage}`}
+            exportMapper={(row: any) => ({
+              Posted: row.createdAt
+                ? new Date(row.createdAt).toLocaleDateString()
+                : "",
+              "Company ID": row.id,
+              "Company Name": row.companyName,
+              Status: row.status,
+            })}
+          />
         </div>
       </div>
     </Container>

@@ -21,8 +21,11 @@ const SearchForm = ({ onSubmit, value, onChange }: SearchFormProps) => {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="outline-none flex-1"
-          placeholder="Searching..."
+          placeholder="Search..."
         />
+        <button type="submit" className="text-sm font-medium text-green-700 hover:text-green-800">
+          Search
+        </button>
       </div>
     </form>
   );

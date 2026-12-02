@@ -4,7 +4,6 @@ import { FormEvent } from "react";
 
 import Container from "@/components/atoms/Container/Container";
 import DashboardHeader from "@/components/molecules/DashboardHeader/DashboardHeader";
-import TableSkeleton from "@/components/molecules/skeletonLoaders/TableSkeleton";
 import DataTable from "../DataTable/DataTable";
 
 import { useGetAllSupervisorCompanies } from "@/services/companies/hooks/useGetAllSupervisorCompanies";
@@ -30,7 +29,7 @@ const SupervisorCompanyWrapper = () => {
     isLastPage,
     searchTerm,
     handleSearch,
-    getAllSupervisorCompanies,
+    submitSearch,
     status,
     setStatus,
     setLimit,
@@ -38,7 +37,7 @@ const SupervisorCompanyWrapper = () => {
 
   const handleSubmitSearch = (e: FormEvent) => {
     e.preventDefault();
-    getAllSupervisorCompanies();
+    submitSearch();
   };
 
   return (
@@ -62,30 +61,27 @@ const SupervisorCompanyWrapper = () => {
         />
 
         <div className="w-full max-w-full pt-8">
-          {loading ? (
-            <TableSkeleton />
-          ) : (
-            <DataTable
-              columns={Column}
-              data={allSupervisorCompanies}
-              totalPages={totalPages}
-              currentPage={currentPage}
-              prevPage={prevPage}
-              nextPage={nextPage}
-              goToLastPage={goToLastPage}
-              goToFirstPage={goToFirstPage}
-              isFirstPage={isFirstPage}
-              isLastPage={isLastPage}
-              limit={limit}
-              setLimit={setLimit}
-              handleChange={handleSearch}
-              search={searchTerm}
-              handleSubmitSearch={handleSubmitSearch}
-              filter={status}
-              setFilter={setStatus}
-              filterOptions={statusOptions}
-            />
-          )}
+          <DataTable
+            loading={loading}
+            columns={Column}
+            data={allSupervisorCompanies}
+            totalPages={totalPages}
+            currentPage={currentPage}
+            prevPage={prevPage}
+            nextPage={nextPage}
+            goToLastPage={goToLastPage}
+            goToFirstPage={goToFirstPage}
+            isFirstPage={isFirstPage}
+            isLastPage={isLastPage}
+            limit={limit}
+            setLimit={setLimit}
+            handleChange={handleSearch}
+            search={searchTerm}
+            handleSubmitSearch={handleSubmitSearch}
+            filter={status}
+            setFilter={setStatus}
+            filterOptions={statusOptions}
+          />
         </div>
       </div>
     </Container>
